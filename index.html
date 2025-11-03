@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Call Form</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <form action="">
+    <div class="cardform">
+        <h2>New Note</h2>
+        <label for="imageUrl">Image URL</label>
+         <input required type="text" id="imageUrl" placeholder="https://example.com/photo.jpg">
+          <label for="fullName">Full Name</label>
+           <input required type="text" id="fullName" placeholder="Enter full name"> 
+           <label for="homeTown">Home Town</label>
+            <input required type="text" id="homeTown" placeholder="Enter home town"> 
+            <label for="purpose">Purpose</label> <input type="text" id="purpose" placeholder="e.g., Quick appointment note"> 
+            <label>Category</label> 
+            <div class="category-tags">
+                 <span  id="t1"><input type="radio" name="t2" class="tag"  value="emergency"> Emergency</span> 
+                 <span id="t2"> <input type="radio" name="t2" class="tag" value="important">Important</span> 
+                 <span id="t3"> <input type="radio" name="t2" class="tag" value="urgent"> Urgent</span> 
+                 <span id="t4"> <input type="radio" name="t2" class="tag" value="no_Rush"> No Rush</span>
+                 </div>
+                 <button class="create" type="submit">Create Notes</button>
+                 <button class="cancel" type="button">Cancel</button>
+    </div>
+    </form>
+
+
+<div class="main-card">
+  <div id="Card-container" class="profile-card">
+    
+    <img src="https://images.unsplash.com/photo-1556195332-95503f664ced?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2FyZHN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600" alt="Photu" class="profile-pic">
+    <h3>Varun</h3>
+    <p id="homeTown"><strong>Home town:</strong> Singapore</p>
+    <p id="bookings"><strong>Category:</strong> No Rush</p>
+
+    <div class="card-actions">
+      <button class="call-btn">📞 Call</button>
+      <button class="msg-btn">💬 Message</button>
+    </div>
+
+    <div class="side-buttons">
+      <button class="circle-btn" id="add-note">+</button>
+      
+ 
+    </div>
+
+    <div class="status-dots">
+      <span class="dot purple"></span>
+      <span class="dot black"></span>
+      <span class="dot orange"></span>
+      <span class="dot teal"></span>
+    </div>
+    <button class="view">View All-Cards</button>
+  </div>
+  
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

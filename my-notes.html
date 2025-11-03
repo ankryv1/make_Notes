@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Notes</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet">
+
+  <style>
+    /* Reset and base styling */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f4f5f7;
+      min-height: 100vh;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    /* Container for all notes */
+    .notes-container {
+      width: 90%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* Individual Note Card */
+    .profile-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .profile-pic {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .profile-card h3 {
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .profile-card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+
+    .card-actions button {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      margin: 0 4px;
+      cursor: pointer;
+      font-weight: 500;
+      color: white;
+      transition: background 0.3s ease;
+    }
+
+    .call-btn { background: #4CAF50; }
+    .msg-btn { background: #2196F3; }
+    .call-btn:hover { background: #3e8e41; }
+    .msg-btn:hover { background: #1976d2; }
+
+    .side-buttons {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .circle-btn {
+      background: #eee;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease;
+    }
+
+    .circle-btn:hover {
+      background: #ddd;
+    }
+
+    .status-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .purple { background: purple; }
+    .black { background: black; }
+    .orange { background: orange; }
+    .teal { background: teal; }
+
+    .bback{
+      padding: 13px 26px;
+      float: left !important;
+      position: fixed;
+      right:3.5rem;
+      background-color: #007bff;
+      color:#fff ;
+      transition: background-color 0.3s;
+      font-weight: 600;
+      border: none;
+      font-size: 17px;
+    }
+    .bback:hover{
+      background-color: rgb(237, 81, 25);
+      color: black;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <button class="bback">BACK</button>
+  <h1>📒 My Notes</h1>
+
+  <div class="notes-container" id="notesContainer">
+    <!-- Cards will appear here -->
+  </div>
+
+  <script>
+    // Example: Add a sample card dynamically
+    const notesContainer = document.getElementById("notesContainer");
+
+function newCard(){
+
+  document.querySelector('.notes-container').innerHTML='';
+
+  let allInputs = JSON.parse(localStorage.getItem('tasks'));
+  allInputs.forEach(function(int,index){
+    // Create the card container
+const card = document.createElement("div");
+card.id = "Card-container";
+card.className = "profile-card";
+
+// Profile image
+const img = document.createElement("img");
+img.src = int.imageUrl;
+img.alt = "Photu";
+img.className = "profile-pic";
+card.appendChild(img);
+
+// Name
+const name = document.createElement("h3");
+name.textContent = int.fullName;
+card.appendChild(name);
+
+// Hometown
+const homeTown = document.createElement("p");
+homeTown.id = "homeTown";
+homeTown.innerHTML = `<strong>Home town:</strong> ${int.homeTown}`;
+card.appendChild(homeTown);
+
+// purpose
+const bookings = document.createElement("p");
+bookings.id = "purpose";
+bookings.innerHTML = `<strong>Purpose:</strong> ${int.purpose}`;
+card.appendChild(bookings);
+
+//Category
+let category=document.createElement('p');
+category.innerHTML=`<strong>Category:</strong> ${int.selected}`;
+card.appendChild(category);
+
+// Card actions (buttons)
+const actions = document.createElement("div");
+actions.className = "card-actions";
+
+const callBtn = document.createElement("button");
+callBtn.className = "call-btn";
+callBtn.textContent = "📞 Call";
+
+const msgBtn = document.createElement("button");
+msgBtn.className = "msg-btn";
+msgBtn.textContent = "💬 Message";
+
+
+
+actions.appendChild(callBtn); 
+actions.appendChild(msgBtn);
+card.appendChild(actions);
+
+let dnb=document.createElement('button');
+dnb.textContent='✅ DONE';
+dnb.style.padding='20px 20px'
+dnb.style.cssText='margin-top:15px;font-size:18px;width:60%;background-color:#fff;margin-left:3rem;border-radius:6px';
+dnb.addEventListener('click',function(){
+  deleteCard(index);
+});
+
+card.appendChild(dnb);
+
+
+
+
+
+// Finally append card to body (or any container)
+document.querySelector('.notes-container').appendChild(card);
+
+  })
+}
+newCard();
+
+
+
+function deleteCard(index){
+  let locals=JSON.parse(localStorage.getItem('tasks'));
+  locals.splice(index,1);
+  localStorage.setItem('tasks',JSON.stringify(locals));
+  newCard();               //    ye refresh krdega UI ko nhi to vo delete to kar dega pr cards update na ho pr vo purana vla hi reloaded ho vo hi dikhega
+}
+
+let backBtn=document.querySelector('.bback');
+backBtn.addEventListener('click',function(){
+    window.location.href='call.html';
+});
+
+
+
+
+  </script>
+</body>
+</html>

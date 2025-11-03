@@ -1,0 +1,186 @@
+   *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html,body{
+            height: 100%;
+            width: 100%;
+            background-color: black;
+              font-family: Arial, sans-serif;
+             background-color: #f5f5f5;
+              overflow-y: hidden;
+        }
+        
+
+
+
+.profile-card {
+  display: block; /* Visible by default */
+  position: relative;
+  background: #fff;
+  padding: 20px;
+  max-width: 300px;
+  margin:100px auto;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform linear 0.1s,box-shadow 0.2s linear;
+  
+}
+
+.profile-card h3{
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.profile-card p{
+  margin-top: 0.8rem;
+}
+.profile-pic {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+
+.call-btn, .msg-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.call-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.msg-btn {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.side-buttons {
+  position: absolute;
+  left: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.circle-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #ddd;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  color:brown;
+  
+}
+
+.status-dots {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.purple { background-color: purple; }
+.black { background-color: black; }
+.orange { background-color: orange; }
+.teal { background-color: teal; }
+
+
+
+  .cardform{
+            display: none;
+            height: 90%;
+            width: 30%;
+            margin: 0 auto;
+            border :2px solid rgb(84, 1, 1);
+            padding: 40px 100px;
+            border-radius: 20px;
+           
+        }
+.cardform h2{
+    text-align: center;
+    margin-bottom: 40px;
+}
+label{
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+input{
+    padding: 8px 8px;
+}
+
+#t1{ border:1px solid red;padding:5px 4px;border-radius: 5px; } #t2{ border: 1px solid rgb(255, 255, 5);padding:5px 4px;border-radius: 5px; } #t3{ border:1px solid purple;padding:5px 4px;border-radius: 5px; } #t4{ border:1px solid #2ecc71;padding:5px 4px;border-radius: 5px; 
+}
+
+.category-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; 
+    border-radius: 5px;
+}
+.create
+{
+    background-color: darkslategray;
+    color: white;
+    padding: 12px 8px;
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+.cancel{
+    background-color: rgb(172, 2, 2);
+    color: white;
+    border-radius: 20px;
+    width: 100%;
+    padding: 12px 8px;
+    margin-top: 10px;
+    font-size: 15px;
+    
+}
+
+.view{
+  background-color: crimson;
+  text-align: center;
+  width: 90%;
+  padding: 12px 12px;
+  margin: 0 auto;
+  color: white;
+  font-weight: 600;
+  font-size: 18px;
+  margin-top: 1.4rem;
+  border: 1px solid red;
+}
+.view:hover{
+  border: 1px solid wheat;
+  cursor: pointer;
+}
+.profile-card:hover{
+  transform: translateY(-8px);
+  transform: translateX(-5px);
+  box-shadow: 20px 20px 20px blue;
+}
